@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<div class="checkout-container">
+<h2>Checkout</h2>
+
+<h3>Delivery Address</h3>
+<form>
+  <input type="text" placeholder="Full Name" required><br><br>
+  <input type="text" placeholder="Address" required><br><br>
+  <input type="text" placeholder="City" required><br><br>
+  <input type="text" placeholder="Pincode" required><br><br>
+</form>
+
+<h3 id="total"></h3>
+
+<button onclick="goToPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price * item.quantity;
+  });
+
+  document.getElementById("total").innerText =
+    "Order Total: ₹" + total;
+
+  function goToPayment() {
+    window.location.href = "payment.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products - Handy Trade</title>
+  <link rel="stylesheet" href="products.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="blushpinksaree.png" class="product-img">
+        <h3>Blush Pink Handwoven Saree</h3>
+        <p>₹1499</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Blush Pink Handwoven Saree',1499,'blushpinksaree.png')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="violetsaree.png" class="product-img">
+        <h3>Royal Violet Saree</h3>
+        <p>₹1699</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Royal Violet Saree',1699,'violetsaree.png')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="crochetjutebag.jpg" class="product-img">
+        <h3>Jute Bag with Blue Crochet</h3>
+        <p>₹599</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Jute Bag with Blue Crochet',599,'crochetjutebag.jpg')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="bangle.jpg" class="product-img">
+        <h3>Beige Glow Bangles</h3>
+        <p>₹299</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Beige Glow Bangles',299,'bangle.jpg')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="earrings.png" class="product-img">
+        <h3>Whirl Earrings</h3>
+        <p>₹249</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Whirl Earrings',249,'earrings.png')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="singletotebag.jpg" class="product-img">
+        <h3>Beige Tote Bag</h3>
+        <p>₹499</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Beige Tote Bag',499,'singletotebag.jpg')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="pottery.png" class="product-img">
+        <h3>Earthen Planters</h3>
+        <p>₹349</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Earthen Planters',349,'pottery.png')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="wooden.png" class="product-img">
+        <h3>Timber Elephant Carving</h3>
+        <p>₹999</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Timber Elephant Carving',999,'wooden.png')">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="terracotta.png" class="product-img">
+        <h3>Terracotta Wall Hangings</h3>
+        <p>₹999</p>
+        <button type="button" class="btn"
+          onclick="addToCart('Terracotta Wall Hangings',999,'terracotta.png')">
+          Add to Cart
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ INLINE CART LOGIC (NO DEPENDENCY, NO FAILURE) -->
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          image: image,
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+
+</body>
+</html>
